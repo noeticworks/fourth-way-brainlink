@@ -1,0 +1,23 @@
+name: Signal Processing / Research Proposal
+description: Propose an improvement to EEG DSP, artifact rejection, or Research statistics
+labels: ["science", "enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Scientific or statistical motivation
+      description: What limitation, bias, or opportunity does this address in core/ or pc/research.py?
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Proposed method
+      description: Mathematical definition, windowing/filtering details, or validation procedure.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Synthetic validation plan
+      description: How can this be verified reproducibly with synthetic data and zero data leakage?

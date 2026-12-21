@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "condition": "effort",
+   "end_ms": 6000,
+   "index": 0,
+   "start_ms": 2002
+  },
+  {
+   "condition": "usual",
+   "end_ms": 10000,
+   "index": 1,
+   "start_ms": 7501
+  },
+  {
+   "condition": "usual",
+   "end_ms": 14000,
+   "index": 2,
+   "start_ms": 10002
+  },
+  {
+   "condition": "effort",
+   "end_ms": 18000,
+   "index": 3,
+   "start_ms": 14002
+  }
+ ],
+ "body_place": "Κοιλιά",
+ "catches": [],
+ "catches_in": {},
+ "clean_percent": 100,
+ "cue_not_dispatched": {},
+ "fault": "missed_cue_or_timing_gap",
+ "id": "uuid:uuid-quicklate",
+ "kind": "A",
+ "left_out": {},
+ "name": "quicklate",
+ "pair_drops": {},
+ "pairs": [],
+ "windows": []
+}

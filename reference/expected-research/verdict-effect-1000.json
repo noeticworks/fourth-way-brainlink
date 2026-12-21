@@ -1,0 +1,486 @@
+{
+ "relabellings": 1000,
+ "report": {
+  "kinds": {
+   "A": {
+    "first_check": {
+     "balanced_acc": 1.0,
+     "balanced_acc_all_windows": 1.0,
+     "by_signal_group": {
+      "eyes": {
+       "balanced_acc_all_windows": 0.6333,
+       "signals": 5
+      },
+      "head": {
+       "balanced_acc_all_windows": 0.5667,
+       "signals": 2
+      },
+      "rhythm": {
+       "balanced_acc_all_windows": 1.0,
+       "signals": 8
+      },
+      "tension": {
+       "balanced_acc_all_windows": 0.8333,
+       "signals": 3
+      }
+     },
+     "coverage": 1.0,
+     "folds": 4,
+     "gate_failures": [],
+     "randomisation_p": 0.001,
+     "randomisations": 1000,
+     "recall_effort": 1.0,
+     "recall_usual": 1.0,
+     "sessions": 4,
+     "signals": [
+      {
+       "effect": 1.98,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_high_alpha",
+       "weight": 0.5034
+      },
+      {
+       "effect": -1.978,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_theta",
+       "weight": -0.5085
+      },
+      {
+       "effect": 1.972,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_alpha_theta",
+       "weight": 0.5036
+      },
+      {
+       "effect": 1.942,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_low_alpha",
+       "weight": 0.4843
+      },
+      {
+       "effect": -1.815,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_beta_alpha",
+       "weight": -0.3889
+      },
+      {
+       "effect": -1.246,
+       "group": "tension",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_low_gamma",
+       "weight": -0.2524
+      },
+      {
+       "effect": -1.137,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_engagement",
+       "weight": -0.1422
+      },
+      {
+       "effect": -1.007,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_high_beta",
+       "weight": -0.1346
+      },
+      {
+       "effect": -0.609,
+       "group": "eyes",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_artifact_frac",
+       "weight": -0.0886
+      },
+      {
+       "effect": -0.563,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_low_beta",
+       "weight": -0.0654
+      },
+      {
+       "effect": -0.556,
+       "group": "eyes",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_rel_delta",
+       "weight": -0.0696
+      },
+      {
+       "effect": -0.427,
+       "group": "eyes",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "slow_events_10s",
+       "weight": -0.056
+      },
+      {
+       "effect": 0.279,
+       "group": "head",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "head_motion_mean",
+       "weight": 0.0332
+      },
+      {
+       "effect": 0.273,
+       "group": "head",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "head_yaw_std",
+       "weight": 0.0498
+      },
+      {
+       "effect": -0.235,
+       "group": "eyes",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "raw_rms",
+       "weight": 0.0219
+      },
+      {
+       "effect": 0.19,
+       "group": "tension",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_emg_ratio",
+       "weight": -0.0289
+      },
+      {
+       "effect": -0.166,
+       "group": "eyes",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "blinks_10s",
+       "weight": -0.0101
+      },
+      {
+       "effect": -0.056,
+       "group": "tension",
+       "same_direction_sessions": 2,
+       "sessions": 4,
+       "signal": "emg_proxy",
+       "weight": -0.0223
+      }
+     ],
+     "status": "passed",
+     "stretches": 24,
+     "stretches_right": 24,
+     "windows": 120
+    },
+    "footprint_around_presses": {
+     "mean_after_press": 0.9128,
+     "mean_before_press": 0.0931,
+     "p_value": 0.0609,
+     "pairs": 36,
+     "pairs_needed": 6,
+     "pairs_that_rose": 36,
+     "rise": 0.8197
+    },
+    "lost_against_held": {
+     "pairs": 36,
+     "pairs_needed": 20,
+     "presses_not_used": {},
+     "sessions_needed": 6,
+     "sessions_with_pairs": 4,
+     "status": "collecting"
+    },
+    "presses": {
+     "effort": 36
+    },
+    "sessions_completed": 4,
+    "sessions_counted": 4,
+    "sessions_needed": 4,
+    "sessions_not_counted": [],
+    "stretches": 24,
+    "windows_effort": 60,
+    "windows_left_out": {
+     "near_a_press": 192
+    },
+    "windows_usual": 60
+   },
+   "B": {
+    "first_check": {
+     "balanced_acc": 1.0,
+     "balanced_acc_all_windows": 1.0,
+     "by_signal_group": {
+      "eyes": {
+       "balanced_acc_all_windows": 0.5917,
+       "signals": 5
+      },
+      "head": {
+       "balanced_acc_all_windows": 0.5167,
+       "signals": 2
+      },
+      "rhythm": {
+       "balanced_acc_all_windows": 1.0,
+       "signals": 8
+      },
+      "tension": {
+       "balanced_acc_all_windows": 0.7083,
+       "signals": 3
+      }
+     },
+     "coverage": 1.0,
+     "folds": 4,
+     "gate_failures": [],
+     "randomisation_p": 0.002,
+     "randomisations": 1000,
+     "recall_effort": 1.0,
+     "recall_usual": 1.0,
+     "sessions": 4,
+     "signals": [
+      {
+       "effect": 1.983,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_high_alpha",
+       "weight": 0.5225
+      },
+      {
+       "effect": -1.98,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_theta",
+       "weight": -0.5262
+      },
+      {
+       "effect": 1.977,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_alpha_theta",
+       "weight": 0.5201
+      },
+      {
+       "effect": 1.946,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_low_alpha",
+       "weight": 0.4982
+      },
+      {
+       "effect": -1.793,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_beta_alpha",
+       "weight": -0.388
+      },
+      {
+       "effect": -1.135,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "raw_engagement",
+       "weight": -0.1376
+      },
+      {
+       "effect": -0.902,
+       "group": "tension",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_low_gamma",
+       "weight": -0.2032
+      },
+      {
+       "effect": -0.885,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_high_beta",
+       "weight": -0.0934
+      },
+      {
+       "effect": -0.821,
+       "group": "rhythm",
+       "same_direction_sessions": 4,
+       "sessions": 4,
+       "signal": "rhythm_low_beta",
+       "weight": -0.1061
+      },
+      {
+       "effect": -0.502,
+       "group": "eyes",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "raw_rel_delta",
+       "weight": -0.0539
+      },
+      {
+       "effect": -0.458,
+       "group": "eyes",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "raw_artifact_frac",
+       "weight": -0.0466
+      },
+      {
+       "effect": 0.317,
+       "group": "head",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "head_yaw_std",
+       "weight": 0.0443
+      },
+      {
+       "effect": 0.302,
+       "group": "tension",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "raw_emg_ratio",
+       "weight": 0.0015
+      },
+      {
+       "effect": -0.287,
+       "group": "eyes",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "slow_events_10s",
+       "weight": -0.0167
+      },
+      {
+       "effect": 0.213,
+       "group": "head",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "head_motion_mean",
+       "weight": 0.0219
+      },
+      {
+       "effect": 0.084,
+       "group": "tension",
+       "same_direction_sessions": 3,
+       "sessions": 4,
+       "signal": "emg_proxy",
+       "weight": 0.0076
+      },
+      {
+       "effect": -0.039,
+       "group": "eyes",
+       "same_direction_sessions": 2,
+       "sessions": 4,
+       "signal": "blinks_10s",
+       "weight": 0.0571
+      },
+      {
+       "effect": -0.03,
+       "group": "eyes",
+       "same_direction_sessions": 2,
+       "sessions": 4,
+       "signal": "raw_rms",
+       "weight": 0.0317
+      }
+     ],
+     "status": "passed",
+     "stretches": 24,
+     "stretches_right": 24,
+     "windows": 120
+    },
+    "footprint_around_presses": {
+     "mean_after_press": 0.9165,
+     "mean_before_press": 0.0838,
+     "p_value": 0.0669,
+     "pairs": 36,
+     "pairs_needed": 6,
+     "pairs_that_rose": 36,
+     "rise": 0.8326
+    },
+    "lost_against_held": {
+     "pairs": 36,
+     "pairs_needed": 20,
+     "presses_not_used": {},
+     "sessions_needed": 6,
+     "sessions_with_pairs": 4,
+     "status": "collecting"
+    },
+    "presses": {
+     "effort": 36
+    },
+    "sessions_completed": 4,
+    "sessions_counted": 4,
+    "sessions_needed": 4,
+    "sessions_not_counted": [],
+    "stretches": 24,
+    "windows_effort": 60,
+    "windows_left_out": {
+     "near_a_press": 192
+    },
+    "windows_usual": 60
+   }
+  },
+  "labels": "the instruction of each stretch (effort or usual); never a self-report",
+  "limits": {
+   "balanced_acc": 0.65,
+   "coverage": 0.5,
+   "randomisation_p": 0.05,
+   "recall_per_class": 0.55,
+   "sessions_for_the_first_check": 4
+  },
+  "sessions_found": 8,
+  "settle_s": 15,
+  "transfer": {
+   "A->B": {
+    "balanced_acc_all_windows": 1.0,
+    "status": "measured",
+    "test_sessions": 4,
+    "test_windows": 120,
+    "train_sessions": 4
+   },
+   "B->A": {
+    "balanced_acc_all_windows": 1.0,
+    "status": "measured",
+    "test_sessions": 4,
+    "test_windows": 120,
+    "train_sessions": 4
+   }
+  },
+  "window_s": 10
+ },
+ "sessions": [
+  "a0",
+  "a1",
+  "a2",
+  "a3",
+  "b0",
+  "b1",
+  "b2",
+  "b3"
+ ],
+ "text": [
+  "Έρευνα Α (αίσθηση, καθιστός): ολοκληρώθηκαν 4, μετρούν 4 από 4 συνεδρίες, ο πρώτος έλεγχος ΠΕΡΑΣΕ.",
+  "  Ο έλεγχος έγινε σε 4 συνεδρίες, με 4 γύρους όπου μία συνεδρία έμενε κρυφή από το μοντέλο.",
+  "  Σε συνεδρία που δεν είχε δει: σωστά 100% (όριο 65%), αίσθηση 100% και συνήθως 100% (όριο 55%), κάλυψη 100% (όριο 50%).",
+  "  Διαστήματα σωστά 24 από 24. Έλεγχος τυχαιότητας p = 0,001 (όριο 0,05).",
+  "  Σήματα με τη μεγαλύτερη διαφορά: rhythm_high_alpha (+1,98), rhythm_theta (-1,978), raw_alpha_theta (+1,972), rhythm_low_alpha (+1,942).",
+  "  Γύρω από 36 πατήματα: το μοντέλο δίνει 0,093 πριν και 0,913 μετά (p = 0,061).",
+  "  Απώλειες: 36 ζεύγη πριν/μετά από 4 συνεδρίες (χρειάζονται 20 από 6).",
+  "Έρευνα Β (διπλή προσοχή, με ανάγνωση): ολοκληρώθηκαν 4, μετρούν 4 από 4 συνεδρίες, ο πρώτος έλεγχος ΠΕΡΑΣΕ.",
+  "  Ο έλεγχος έγινε σε 4 συνεδρίες, με 4 γύρους όπου μία συνεδρία έμενε κρυφή από το μοντέλο.",
+  "  Σε συνεδρία που δεν είχε δει: σωστά 100% (όριο 65%), αίσθηση 100% και συνήθως 100% (όριο 55%), κάλυψη 100% (όριο 50%).",
+  "  Διαστήματα σωστά 24 από 24. Έλεγχος τυχαιότητας p = 0,002 (όριο 0,05).",
+  "  Σήματα με τη μεγαλύτερη διαφορά: rhythm_high_alpha (+1,983), rhythm_theta (-1,98), raw_alpha_theta (+1,977), rhythm_low_alpha (+1,946).",
+  "  Γύρω από 36 πατήματα: το μοντέλο δίνει 0,084 πριν και 0,916 μετά (p = 0,067).",
+  "  Απώλειες: 36 ζεύγη πριν/μετά από 4 συνεδρίες (χρειάζονται 20 από 6).",
+  "Μεταφορά, μοντέλο του Α δοκιμασμένο στο Β: σωστά 100%.",
+  "Μεταφορά, μοντέλο του Β δοκιμασμένο στο Α: σωστά 100%."
+ ]
+}

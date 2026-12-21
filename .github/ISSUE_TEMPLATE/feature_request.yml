@@ -1,0 +1,16 @@
+name: Feature Request
+description: Suggest a new capability or UX improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user or researcher workflow this improves.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed solution
+      description: Keep in mind the zero-dependency Android build and tight line budgets.

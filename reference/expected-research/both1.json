@@ -1,0 +1,35 @@
+{
+ "blocks": [
+  {
+   "condition": "effort",
+   "end_ms": 170000,
+   "index": 0,
+   "start_ms": 20002
+  },
+  {
+   "condition": "usual",
+   "end_ms": 320000,
+   "index": 1,
+   "start_ms": 170002
+  },
+  {
+   "condition": "usual",
+   "end_ms": 350012,
+   "index": 2,
+   "start_ms": 320002
+  }
+ ],
+ "body_place": "Κοιλιά",
+ "catches": [],
+ "catches_in": {},
+ "clean_percent": 100,
+ "cue_not_dispatched": {},
+ "fault": "incomplete_recording",
+ "id": "uuid:uuid-both1",
+ "kind": "A",
+ "left_out": {},
+ "name": "both1",
+ "pair_drops": {},
+ "pairs": [],
+ "windows": []
+}

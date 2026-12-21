@@ -1,0 +1,43 @@
+{
+ "blocks": [
+  {
+   "condition": "effort",
+   "end_ms": 22000,
+   "index": 0,
+   "start_ms": 2002
+  },
+  {
+   "condition": "usual",
+   "end_ms": 42000,
+   "index": 1,
+   "start_ms": 27000
+  },
+  {
+   "condition": "usual",
+   "end_ms": 62000,
+   "index": 2,
+   "start_ms": 42002
+  },
+  {
+   "condition": "effort",
+   "end_ms": 82000,
+   "index": 3,
+   "start_ms": 62002
+  }
+ ],
+ "body_place": "Κοιλιά",
+ "catches": [],
+ "catches_in": {},
+ "clean_percent": 100,
+ "cue_not_dispatched": {},
+ "fault": null,
+ "id": "uuid:uuid-q20",
+ "kind": "A",
+ "left_out": {
+  "near_a_press": 0
+ },
+ "name": "q20",
+ "pair_drops": {},
+ "pairs": [],
+ "windows": []
+}

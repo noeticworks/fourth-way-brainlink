@@ -1,0 +1,10 @@
+# Compiled classes and caches
+build/
+__pycache__/
+
+# Private recordings, packet captures, derived reports, and local reviews stay outside Git.
+recordings/
+reference/expected/
+reference/expected-captures/
+data/
+reviews/
