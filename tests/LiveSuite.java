@@ -574,6 +574,22 @@ final class LiveSuite {
         r.advance(300_000L);
         Suites.check(r.link.state() == Link.State.STREAMING && r.opens.equals(Arrays.asList(3000L, 19_000L, 36_000L)), "a headset that has sent one sample is never let go for its silence: " + r.opens);
 
+        // A sitting keeps such a device, and so goes on telling him that nothing arrives; the end of the sitting lets it go.
+        r = new Rig(temp(), 0L);
+        r.known = false;
+        r.link.connect(0L);
+        r.advance(3000L);
+        r.link.found(r.now);
+        r.advance(4000L);
+        r.recorder.start(sitting(5, true), r.now);
+        r.advance(363_000L);   // the reference, then the five minutes but for their last second
+        Suites.check(r.recorder.snapshot().phase == Recorder.Phase.RECORDING && r.link.state() == Link.State.STREAMING && r.recorder.snapshot().signalLost && r.alerts == 7,
+            "a sitting on a silent new device warns him to its end: " + r.alerts + " alerts, " + r.link.state() + ", connections " + r.opens);
+        List<Map<String, Object>> told = records(finish(r), "contact_alert");
+        Suites.check(told.size() == 7 && column(told, "reason").replace("no_samples", "").replace(",", "").isEmpty(), "and its file says when and why: " + column(told, "@") + " " + column(told, "reason"));
+        r.advance(r.now + 1000L);
+        Suites.check(r.link.state() == Link.State.OFF && r.link.why().equals("not_found"), "after the sitting the device is let go");
+
         // A stall before the recording does not use up the recording's recovery; nor does one before he connects again.
         r = new Rig(null, 0L);
         r.connect();

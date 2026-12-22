@@ -255,10 +255,12 @@ def build(folders, out, say=print):
 
 def main():
     ap = argparse.ArgumentParser(description="Make the summaries and the page of all recordings.")
-    ap.add_argument("folders", nargs="*", default=[str(ROOT / "recordings" / "old-app"), str(ROOT / "recordings" / "v2")])
+    ap.add_argument("folders", nargs="*")
     ap.add_argument("--out", default=str(ROOT / "data"))
     args = ap.parse_args()
-    print("page: " + str(build(args.folders, args.out)))
+    if gone := [f for f in args.folders if not Path(f).is_dir()]:
+        sys.exit("no such folder: " + ", ".join(gone))
+    print("page: " + str(build(args.folders or [ROOT / "recordings" / "old-app", ROOT / "recordings" / "v2"], args.out)))
 
 
 if __name__ == "__main__":

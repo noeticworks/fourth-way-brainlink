@@ -61,7 +61,7 @@ final class Link implements RecordingThread.Timed {
     static final long REFRESH_MS = 20_000L;
     /** No sample for this long while streaming: the start command once more. */
     static final long STALL_RESEND_MS = 8_000L;
-    /** Still none: one new connection. Then nothing more until samples arrive again, but a new device that never sent one is let go: it is no headset. */
+    /** Still none: one new connection. Then nothing more until samples arrive again, but a new device that never sent one is let go: it is no headset. A recording keeps it, so that its alert goes on. */
     static final long STALL_RECONNECT_MS = 16_000L;
     private static final long NEVER = RecordingThread.NEVER;
 
@@ -244,7 +244,7 @@ final class Link implements RecordingThread.Timed {
     }
 
     private long stallAt() {
-        if (state != State.STREAMING || stallSteps >= (radio.known() ? 2 : 3)) return NEVER;
+        if (state != State.STREAMING || stallSteps >= (keep || radio.known() ? 2 : 3)) return NEVER;
         return Math.max(lastSampleMs, streamingSince) + (stallSteps == 0 ? STALL_RESEND_MS : STALL_RECONNECT_MS);
     }
 

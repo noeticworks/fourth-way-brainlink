@@ -933,6 +933,12 @@ def page_suite(tmp):
                              "summaries", str(tmp / "misspelt" / "out"), str(tmp / "misspelt")], capture_output=True, text=True, encoding="utf-8")
     check(nested.returncode == 2 and "no such folder" in nested.stderr and not (tmp / "misspelt").exists(),
           "an output folder inside a missing input does not make that input")
+    kept_page = tmp / "kept-page"
+    kept_page.mkdir()
+    (kept_page / "recordings.html").write_bytes(b"the page of before")
+    typed = subprocess.run([sys.executable, str(ROOT / "pc" / "page.py"), str(tmp / "misspelt"), "--out", str(kept_page)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    check(typed.returncode == 1 and "no such folder" in typed.stderr and (kept_page / "recordings.html").read_bytes() == b"the page of before",
+          "a misspelt folder does not put an empty page over the one that is there: %s" % typed.stderr)
 
     # Full 20-recording checks when local developer recordings are present.
     variants = ROOT / "recordings" / "variants"
