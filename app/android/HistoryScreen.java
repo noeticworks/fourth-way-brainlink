@@ -199,6 +199,7 @@ final class HistoryScreen {
                 String stamp = fileStamp(row.file);
                 info = History.card(History.Session.read(row.file,false));
                 info.put("fileStamp", stamp);
+                summaries.mkdirs();   // Android may have cleared the cache since the list was made
                 File kept = cache(row.file), part = new File(summaries, kept.getName()+".part");
                 Files.write(part.toPath(), Json.write(info).getBytes(StandardCharsets.UTF_8));
                 Files.move(part.toPath(), kept.toPath(), StandardCopyOption.REPLACE_EXISTING);

@@ -527,6 +527,8 @@ def pull_suite(tmp):
           "--test reads the test build's folder on the named phone, into recordings/v2-test, and makes no page")
     check(pull.asked(["--usb", "--test", "--to", "t", "--data", "d"])[1:] == (Path("t"), Path("d")) and pull.asked(["--usb", "--no-page"])[2] is None,
           "folders that are named are used, and --no-page makes none")
+    check(pull.asked(["--usb", "--to", "t"])[1:] == (Path("t"), None) and pull.asked(["--usb", "--to", "t", "--data", "d"])[1:] == (Path("t"), Path("d")),
+          "a pull into another folder leaves the page of data as it is, unless --data names one")
     r = subprocess.run([sys.executable, str(ROOT / "pc" / "pull.py"), str(usb), "--test", "--no-page", "--to", str(tmp / "never")], capture_output=True)
     check(r.returncode == 2 and b"--usb" in r.stderr and not (tmp / "never").exists(),
           "--test without --usb is refused: a folder of this PC has no test build, and its files would land among his own")
@@ -911,6 +913,10 @@ def page_suite(tmp):
                                 "summaries", str(tmp / "plain-out"), str(dup_inc), str(dup_cmp)], capture_output=True, text=True, encoding="utf-8")
     check(plain_cmd.returncode == 0 and plain_cmd.stdout.strip() == "summaries: 1 written, 0 unchanged",
           "plain Cli summaries without --list stays backwards-compatible: " + plain_cmd.stdout.strip())
+    absent = subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", str(page.engine()), page.PACKAGE + ".Cli",
+                             "summaries", str(tmp / "plain-out"), str(tmp / "no-such-folder")], capture_output=True, text=True, encoding="utf-8")
+    check(absent.returncode == 2 and "no such folder" in absent.stderr and len(files(tmp / "plain-out")) == 1,
+          "a folder that cannot be listed stops the summaries, as it stops research, and what is there stays")
 
     # Full 20-recording checks when local developer recordings are present.
     variants = ROOT / "recordings" / "variants"

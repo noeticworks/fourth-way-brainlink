@@ -263,6 +263,7 @@ final class SessionDataLab {
     /** Reuse the inline controls and plots inside the fullscreen layout (SessionDataLab 331-441). */
     private static void fullscreen(MainActivity host, Ui ui, String title, LinearLayout chartCard,
                                    LinearLayout heatCard, MultiChannelChartView chart, SpectralHeatmapView heatmap) {
+        if (chartCard.getChildCount() < 2) return;   // a second tap: the charts are in the first one's window already
         ScrollView scroll = new ScrollView(host);
         LinearLayout box = ui.column();
         box.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(14));

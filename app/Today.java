@@ -36,6 +36,9 @@ final class Today {
 
     static boolean emptyDatabase(File file) { return file.isFile() && file.length() == 0L; }
 
+    /** Empty after it had once opened: what it held is gone. Empty and never opened is a first creation cut short, which held nothing. */
+    static boolean lostDatabase(File file, boolean openedBefore) { return openedBefore && emptyDatabase(file); }
+
     static final class Aim {
         final String date, text, verdict, reflection;
         final long changed;
@@ -94,6 +97,7 @@ final class Today {
     private final Map<String, Aim> aims = new TreeMap<>();
     private final List<Passage> passages = new ArrayList<>();
     private Reminders reminders;
+    Journal journal;   // its notes go out with the export; set by the Journal that shares this store
     private static final String NEXT_REMINDER = "next_reminder";
     private long nextReminderMs;
 
@@ -209,13 +213,14 @@ final class Today {
         return passages.isEmpty() ? null : passages.get(Math.floorMod(LocalDate.parse(date).getDayOfYear(), passages.size()));
     }
 
-    /** Every aim by date and every passage, the newest first, under the first app's keys, one to a line; null when the store could not be read. */
+    /** Every aim by date, every passage and every Journal note, the newest first, under the first app's keys, one to a line; null when the store could not be read. */
     synchronized String export() {
         if (!readable) return null;
         List<Object> a = new ArrayList<>(), n = new ArrayList<>();
         for (Aim aim : aims.values()) a.add(Json.of("date", aim.date, "text", aim.text, "verdict", aim.verdict, "reflection", aim.reflection));
         for (Passage p : passages) n.add(Json.of("title", p.title, "body", p.body, "starred", false));
-        return "{\"aims\": " + lines(a) + ",\n\"personal_notes\": " + lines(n) + "}\n";
+        List<Object> j = journal == null ? new ArrayList<>() : journal.export();
+        return "{\"aims\": " + lines(a) + ",\n\"personal_notes\": " + lines(n) + (j.isEmpty() ? "" : ",\n\"journal\": " + lines(j)) + "}\n";
     }
 
     private static String lines(List<Object> entries) {

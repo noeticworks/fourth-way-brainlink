@@ -37,7 +37,34 @@ final class JournalSuite {
         Journal open(Today today) { return new Journal(this, today, new ArrayList<>(rows.values())); }
     }
 
+    /** The notes go out with the aims and the passages, under the first app's keys (Journal 217-231), an empty field left out. */
+    private static void export() {
+        Today today = new Today(new TodaySuite.Memory(), true, Collections.emptyList(), Collections.emptyList());
+        String before = today.export();
+        Memory disk = new Memory();
+        Journal journal = disk.open(today);
+        Suites.check(today.export().equals(before) && !before.contains("journal"), "with no notes the export is as it was");
+        today.saveAim("2026-12-22", "Sense the feet", "", 1);
+        journal.add("Said \"no\"\nand meant it", 100);
+        journal.upsertPostReview("s1.jsonl", "Κάθισμα", 200, "Ησυχία", "belly");
+        try {
+            java.util.Map<String, Object> root = Json.object(today.export());
+            Suites.check(root.keySet().equals(new HashSet<>(java.util.Arrays.asList("aims", "personal_notes", "journal"))) && ((List<?>) root.get("aims")).size() == 1,
+                "the notes come beside the aims and the passages: " + root.keySet());
+            List<?> notes = (List<?>) root.get("journal");
+            Suites.check(notes.size() == 2 && notes.get(0).equals(Json.object("{\"time_ms\":200,\"text\":\"Ησυχία\",\"session\":\"Κάθισμα\",\"state\":\"note_only\",\"tags\":\"belly\",\"key\":\"s1.jsonl#post_review\"}"))
+                && notes.get(1).equals(Json.object("{\"time_ms\":100,\"text\":\"Said \\\"no\\\"\\nand meant it\"}")), "newest first, whole, quotes and lines kept: " + notes);
+            for (Journal.Entry e : journal.entries()) journal.remove(e.id);
+            Suites.check(Json.object(today.export()).keySet().equals(new HashSet<>(java.util.Arrays.asList("aims", "personal_notes"))), "a deleted note is not exported");
+        } catch (Json.Bad broken) { Suites.check(false, "the export with notes is one JSON document: " + broken); }
+        Today closed = new Today(new TodaySuite.Memory(), false, Collections.emptyList(), Collections.emptyList());
+        new Memory().open(closed);
+        Suites.check(closed.export() == null, "an unreadable store still refuses the export");
+        Suites.check(Texts.EXPORT_SUBJECT.el.contains("ημερολογίου") && Texts.EXPORT_SUBJECT.en.contains("Journal"), "the share title names the Journal in both languages");
+    }
+
     static void run() {
+        export();
         Today today = new Today(new TodaySuite.Memory(), true, Collections.emptyList(), Collections.emptyList());
         Memory disk = new Memory();
         Journal journal = disk.open(today);

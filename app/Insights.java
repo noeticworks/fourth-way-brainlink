@@ -159,11 +159,16 @@ final class Insights {
     }
 
     static Data compute(List<File> files, File runningFile, BooleanSupplier stillWanted) {
-        return scan(files, runningFile, stillWanted, true);
+        return scan(files, runningFile, stillWanted, true, null);
     }
 
     static Map<String, BucketSignature> computeBucketSignatures(List<File> files, BooleanSupplier stillWanted) {
-        Data d = scan(files, null, stillWanted, false);
+        return computeBucketSignatures(files, stillWanted, null);
+    }
+
+    /** The full analyses it had to make are put in kept, for a caller that needs the same files next. */
+    static Map<String, BucketSignature> computeBucketSignatures(List<File> files, BooleanSupplier stillWanted, Map<File, Summary> kept) {
+        Data d = scan(files, null, stillWanted, false, kept);
         return d == null ? null : d.sigs;
     }
 
@@ -178,7 +183,7 @@ final class Insights {
     }
 
     /** One read of each log and at most one full analysis per file, even for a day with marked periods. */
-    private static Data scan(List<File> files, File running, BooleanSupplier wanted, boolean totals) {
+    private static Data scan(List<File> files, File running, BooleanSupplier wanted, boolean totals, Map<File, Summary> kept) {
         if (cancelled(wanted)) return null;
         Data d = new Data();
         Map<String, Bucket> buckets = buckets();
@@ -223,6 +228,7 @@ final class Insights {
                         candidate.researchKind = Json.str(rec.research, "kind", "A");
                 }
                 if (Recording.readFailures() != failures) continue;
+                if (kept != null && s != null) kept.put(f, s);
             } catch (RuntimeException unreadable) {
                 continue;
             }

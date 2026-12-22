@@ -29,6 +29,8 @@ final class InsightsSuite {
             signatures(dir);
             limits(dir);
             activities(dir);
+            keptAnalyses(dir);
+            tenNewestDays(dir);
             cancellation(dir);
             badFile(dir);
             concurrentReads(dir);
@@ -757,6 +759,35 @@ final class InsightsSuite {
         // A comment alone does not spend a slot.
         mark(files.get(files.size()-1), "tired");
         Suites.check(Insights.computeBucketSignatures(files, null).get("body_calm").sessions == 1, "unmarked recordings leave room to analyse an older marked sitting");
+    }
+
+    /** An AI or offline report needs the signatures and the earlier sessions of the same files: each is analysed once. */
+    private static void keptAnalyses(File dir) throws Exception {
+        File marked = file(dir,"kept-a","sitting","sss",true,"",20,"participant"), plain = file(dir,"kept-b","sitting","sss",true,"",30,"participant");
+        mark(marked, "calm", seg(0,30000,"thoughts"));
+        Map<File, Summary> kept = new HashMap<>();
+        Map<String, Insights.BucketSignature> map = Insights.computeBucketSignatures(Arrays.asList(marked,plain), null, kept);
+        Suites.check(map.get("thoughts").sessions == 1 && kept.keySet().equals(Collections.singleton(marked)),
+            "the scan hands over the analysis of the marked file, and of no other");
+        Suites.check(kept.get(marked).toJson().equals(Summary.of(marked).toJson()), "what it hands over equals a new analysis, number for number");
+        Files.delete(Recording.waveFile(plain).toPath());
+        Suites.check(Insights.computeBucketSignatures(Arrays.asList(marked,plain), null, null).get("thoughts").windows == map.get("thoughts").windows,
+            "without a place to keep them the signatures are the same");
+    }
+
+    /** The card says "last 10 all-day recordings" (InsightsPane 97, 182): one cut short is one of the ten, and nothing newer than the tenth is lost. */
+    private static void tenNewestDays(File dir) throws Exception {
+        List<File> files = new ArrayList<>();
+        for (int i = 0; i < 12; i++) files.add(file(dir,String.format(Locale.ROOT,"ten-%02d",i),"day_monitor","s",false,
+            i < 2 ? "Walking" : "Reading",20, i >= 10 ? "" : "participant"));
+        Insights.Data d = Insights.compute(files, null, null);
+        Suites.check(d.dayCount == 12 && d.activities.size() == 1 && d.activities.get("reading").totalMs == 100000,
+            "two newest cut short and eight whole make the ten; the two oldest count as days only");
+        // The oldest, whole copy of a newer cut-short log takes that log's place in the list by its own name.
+        withId(files.get(0), "TEN-X"); withId(files.get(11), "ten-x");
+        d = Insights.compute(files, null, null);
+        Suites.check(d.dayCount == 11 && d.activities.size() == 2 && d.activities.get("reading").totalMs == 90000 && d.activities.get("walking").totalMs == 10000,
+            "when a whole copy replaces it, the next older day moves into the ten");
     }
 
     private static void activities(File dir) throws Exception {

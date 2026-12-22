@@ -176,7 +176,8 @@ final class AiPayload {
         // LocalReportEngine 66–76, 251–264: all prior labels calibrate, only like sessions compare.
         Set<File> comparable = sameCategory ? new HashSet<>() : null;
         List<File> priorFiles = priorFiles(r, history, current, running, comparable);
-        Map<String, Insights.BucketSignature> signatures = Insights.computeBucketSignatures(priorFiles, null);
+        Map<File, Summary> kept = new HashMap<>();
+        Map<String, Insights.BucketSignature> signatures = Insights.computeBucketSignatures(priorFiles, null, kept);
         Map<String,Object> personal = new LinkedHashMap<>();
         if (signatures != null) signatures.forEach((key,s) -> { if (s.windows > 0) personal.put(key, s.toJson()); });
         if (!personal.isEmpty()) root.put("personal_bucket_signatures", personal);
@@ -185,7 +186,7 @@ final class AiPayload {
         for (File f : priorFiles) {
             if (sameCategory && !comparable.contains(f)) continue;
             if (prior.size() >= 4 || tried++ >= 12) break;
-            Summary pr = Summary.of(f);
+            Summary pr = kept.containsKey(f) ? kept.get(f) : Summary.of(f);
             if (!pr.complete || pr.truncatedOrMalformed || !pr.hasRawWaveform || pr.durationMs < 30000 || pr.cleanPercent < 50) continue;
             Review rating = Review.load(f);
             prior.add(Json.of(

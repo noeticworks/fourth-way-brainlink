@@ -18,6 +18,8 @@ import android.bluetooth.le.ScanSettings;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.ParcelUuid;
 import java.util.Arrays;
 import java.util.UUID;
@@ -100,12 +102,19 @@ final class Ble implements Link.Radio {
     /** With a number: the search for the remembered headset, which is connected as that try when it is heard. */
     private void look(int id) {
         stopScan();
+        long from = clock.now();
         ScanCallback heard = new ScanCallback() {
             @Override public void onScanResult(int type, ScanResult result) {
                 BluetoothDevice device = result == null ? null : result.getDevice();
                 if (device == null) return;
+                String name = result.getScanRecord() == null ? null : result.getScanRecord().getDeviceName();
                 thread.post(() -> {
                     if (scanning != this || (id >= 0 && !device.getAddress().equals(address))) return;   // a search that is over, or another unit
+                    long age = clock.now() - from;
+                    if (id < 0 && !Link.takes(name, age)) {   // asked again when the named ones have had their time: Android may report a device only once
+                        new Handler(Looper.getMainLooper()).postDelayed(() -> onScanResult(type, result), Link.NAME_FIRST_MS - age);
+                        return;
+                    }
                     found = device;
                     if (id >= 0) {
                         stopScan();

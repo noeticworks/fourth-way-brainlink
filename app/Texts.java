@@ -475,7 +475,7 @@ final class Texts {
     static final T PASSAGE_DELETE = new T("Διαγραφή", "Delete");
     static final T PASSAGE_NOT_DELETED = new T("Δεν διαγράφηκε το απόσπασμα. Έλεγξε τον χώρο αποθήκευσης.", "Could not delete passage. Check storage and try again.");
     static final T EXPORT_SAVED = new T("Αποθηκεύτηκε εξαγωγή: ", "Export saved: ");
-    static final T EXPORT_SUBJECT = new T("Εξαγωγή σκοπών & αποσπασμάτων (JSON)", "Daily Work Aims & Passages (JSON)");
+    static final T EXPORT_SUBJECT = new T("Εξαγωγή σκοπών, αποσπασμάτων & ημερολογίου (JSON)", "Daily Work Aims, Passages & Journal (JSON)");
     static final T EXPORT_CHOOSER = new T("Αποθήκευση / κοινοποίηση JSON", "Save or share JSON export");
     static final T EXPORT_FAILED = new T("Απέτυχε η εξαγωγή αντιγράφου.", "Could not export daily work JSON.");
 

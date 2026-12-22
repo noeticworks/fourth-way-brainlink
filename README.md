@@ -25,7 +25,7 @@ Consumer single-channel EEG headsets (such as BrainLink Lite / Pro) are inexpens
 1. **Full-window spectral analysis for long sessions:** Lifted the legacy 16-second per-window FFT sampling cap — 30 s (>15 min) and 60 s (>60 min) windows now analyze 100% of clean 512 Hz samples, include the 45.0 Hz boundary bin, scale self-reference duration by true window length, exclude noisy windows from fallback medians, and use the full recording duration in percentage denominators.
 2. **Leakage-free, drift-resistant Research cross-validation (`core/ResearchTable.java`, `pc/research.py`):** Feature screening runs strictly inside each training fold; catch exclusion intervals (`[-12 s, +13 s]`, including cross-boundary overlaps) are mirrored symmetrically across both sides of each randomized pair so Step-1 windows stay completely disjoint from both pre-press (`lost`) and post-press (`held`) intervals; Step-1 inclusion retains only balanced pairs (both `"effort"` and `"usual"` clean) so eligibility is invariant under pair flips; Step 2 normalizes symmetrically over paired `{lost, held}` observations within each session and both Step 2 (`>= 6` sessions) and footprint cluster permutation flips at the session level; block order, paired structure, contiguous non-overlapping raw offsets, and non-flat waveforms are verified; coverage counts every window across all sessions; and pass/fail gates require sufficient evaluated folds.
 3. **Unified phone & desktop Research eligibility & UUID deduplication:** Android `History`, `SessionInspector`, `Insights`, and desktop `pc/research.py` share one Research eligibility rule (fault-free completed sessions with >=70% clean signal and balanced `"effort"`/`"usual"` clean windows), while `Insights`, `Cli summaries` (`pc/page.py`), and `pc/research.py` apply case-normalized `session_uuid` deduplication.
-4. **Hardened BLE, recording, backup, and optional AI security:** BLE remembers a peripheral only after a checksum-verified BrainLink sample decodes; sitting alerts fire when contact summaries stall; button-press timestamps capture exact tap time; `pc/pull.py` validates filenames, declared waveform sizes/sample counts, and POSIX non-hardlink filesystems; and optional AI requests cap response size & JSON depth, freeze the observation captured at Send, preserve explicitly cleared fields, require HTTPS or verified direct-loopback (`Proxy.NO_PROXY`) for Bearer API keys, and warn on every keyless LAN HTTP send.
+4. **Hardened BLE, recording, backup, and optional AI security:** the first pairing prefers a device that announces a BrainLink name, and BLE remembers a peripheral only after a checksum-verified BrainLink sample decodes; sitting alerts fire when contact summaries stall; button-press timestamps capture exact tap time; `pc/pull.py` validates filenames, declared waveform sizes/sample counts, and POSIX non-hardlink filesystems; and optional AI requests cap response size & JSON depth, freeze the observation captured at Send, preserve explicitly cleared fields, require HTTPS or verified direct-loopback (`Proxy.NO_PROXY`) for Bearer API keys, and warn on every keyless LAN HTTP send.
 5. **100% standalone test suite & cross-platform CI:** All 15 Java + Python suites run out of the box on both Ubuntu Linux and Windows with zero private fixtures via `python tests/run.py`, alongside standalone `python tests/ble_faults.py` and `python app/build.py --new-key`.
 
 ---
@@ -35,9 +35,9 @@ Consumer single-channel EEG headsets (such as BrainLink Lite / Pro) are inexpens
 | Path | Lines | Role | Dependencies |
 | --- | ---: | --- | --- |
 | `core/` | ~4,380 | ThinkGear BLE framing, per-second stats, 512 Hz Welch FFT, artifact rejection, window states, summaries, Research tables, CLI | Pure Java 8 (none) |
-| `app/` | ~11,750 | Android UI (8 tabs: Today, Live, Day, Practice/Research, History, Insights, Journal, Settings), BLE manager, Keystore-encrypted optional AI/offline reports, APK builder | Android SDK 35 (no Gradle) |
+| `app/` | ~11,800 | Android UI (8 tabs: Today, Live, Day, Practice/Research, History, Insights, Journal, Settings), BLE manager, Keystore-encrypted optional AI/offline reports, APK builder | Android SDK 35 (no Gradle) |
 | `pc/` | ~1,300 | USB session backup (`pull.py`), offline HTML session viewer (`page.py`), LOSO Research evaluation (`research.py`) | Python 3 + `numpy` |
-| `tests/` | ~8,550 | All 15 automated Java + Python suites + Android BLE fault & History cache tests | JDK, Python 3, `numpy` |
+| `tests/` | ~8,750 | All 15 automated Java + Python suites + Android BLE fault & History cache tests | JDK, Python 3, `numpy` |
 | `reference/` | — | Deterministic synthetic Research session generator and frozen v2.1 expectations (`expected-research/`, `RESEARCH.sha256`) | Python 3 + `numpy` |
 
 ---
@@ -64,6 +64,8 @@ python app/build.py --new-key
 Outputs:
 - `build/apk/fourth-way-2.apk` (`gr.fourthway.brainlink2`) — production app for real BrainLink BLE headsets.
 - `build/apk/fourth-way-2-test.apk` (`gr.fourthway.brainlink2.test`) — debuggable stand-in headset build for hardware-free testing.
+
+On first start, allow **Nearby devices**. Android requires it for the app's recording service, even for a sitting without a headset. **Export** on the Today screen saves your aims, passages and Journal notes to one JSON file; the app has no automatic backup of them.
 
 *(Keep your local PKCS#12 signing key outside Git; reuse the same key to update existing phone installations, and create your own release keystore before distributing public APKs.)*
 

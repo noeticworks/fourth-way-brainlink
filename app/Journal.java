@@ -38,6 +38,7 @@ final class Journal {
         this.disk = disk;
         this.today = today;
         for (Entry entry : saved) notes.put(entry.id, entry);
+        today.journal = this;
     }
 
     boolean readable() { return today.readable(); }
@@ -48,6 +49,17 @@ final class Journal {
         List<Entry> sorted = new ArrayList<>(notes.values());
         sorted.sort(Comparator.comparingLong((Entry e) -> e.timeMs).thenComparingLong(e -> e.id).reversed());
         return sorted;
+    }
+
+    /** The notes for Today's export: the first app's keys, an empty field left out (Journal 220-228). */
+    List<Object> export() {
+        List<Object> out = new ArrayList<>();
+        for (Entry e : entries()) {
+            Map<String, Object> note = Json.of("time_ms", e.timeMs, "text", e.text, "session", e.session, "state", e.state, "tags", e.tags, "key", e.key);
+            note.values().removeIf(""::equals);
+            out.add(note);
+        }
+        return out;
     }
 
     synchronized boolean add(String text, long now) {

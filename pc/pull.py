@@ -325,7 +325,7 @@ def asked(words=None):
     ap.add_argument("--serial", help="with --usb: which phone, when more than one is connected")
     ap.add_argument("--adb", default="adb", help="with --usb: the adb program (default adb)")
     ap.add_argument("--to", help="the PC folder (default recordings/v2, with --test recordings/v2-test)")
-    ap.add_argument("--data", help="where the summaries and the page go (default data, with --test none)")
+    ap.add_argument("--data", help="where the summaries and the page go (default data, with --test or --to none)")
     ap.add_argument("--no-page", action="store_true", help="do not renew the summaries and the page")
     args = ap.parse_args(words)
     if args.usb == bool(args.phone_folder):
@@ -340,7 +340,7 @@ def asked(words=None):
     else:
         sys.exit("no such folder: " + args.phone_folder)
     to = Path(args.to or (TEST_FOLDER if test else PC_FOLDER))
-    return source, to, None if args.no_page or (test and not args.data) else Path(args.data or ROOT / "data")
+    return source, to, None if args.no_page or ((test or args.to) and not args.data) else Path(args.data or ROOT / "data")
 
 
 def main():

@@ -196,7 +196,16 @@ final class LiveSuite {
         }
     }
 
+    /** Other devices announce the headset's service too: at first only one with its name is taken, then the first one heard. */
+    private static void firstPairing() {
+        Suites.check(Link.takes("BrainLink_Pro", 0) && Link.takes("BrainLink_Lite", 0) && Link.takes("brainlink", 0), "a headset that says its name is taken at once");
+        for (String other : new String[]{null, "", "Nordic_UART", "My BrainLink case"})
+            Suites.check(!Link.takes(other, 0) && !Link.takes(other, 2_999) && Link.takes(other, 3_000), "3 s for the named one, then any that has the service: " + other);
+        Suites.check(Link.NAME_FIRST_MS * 2 < Link.SCAN_MS, "a headset without a name still has more than half of the search left");
+    }
+
     static void run() throws Exception {
+        firstPairing();
         load();
         try {
             link();

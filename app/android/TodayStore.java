@@ -2,6 +2,7 @@ package gr.fourthway.brainlink2;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
@@ -18,6 +19,7 @@ import java.util.function.ToLongFunction;
  * so the file stays as it is: a file that cannot be read makes Today refuse every save and the export.
  */
 final class TodayStore extends SQLiteOpenHelper implements Today.Disk, Journal.Disk {
+    private static final String OPENED = "todayOpened";   // set once the file was read whole
     private static TodayStore instance;
     private Today today;
     private Journal journal;
@@ -37,7 +39,9 @@ final class TodayStore extends SQLiteOpenHelper implements Today.Disk, Journal.D
     static Journal journal(Context context) { return open(context).journal; }
 
     private TodayStore(Context context) {
-        super(context, "today.db", null, 2, damaged -> { });
+        // Without localized collators Android does not write its own locale table into the file it opens, damaged or not.
+        super(context, "today.db", 2, new SQLiteDatabase.OpenParams.Builder()
+            .addOpenFlags(SQLiteDatabase.NO_LOCALIZED_COLLATORS).setErrorHandler(damaged -> { }).build());
         setWriteAheadLoggingEnabled(false);   // no write-ahead log; SQLite's rollback journal stays beside the file, empty between writes
     }
 
@@ -62,8 +66,9 @@ final class TodayStore extends SQLiteOpenHelper implements Today.Disk, Journal.D
         List<Today.Aim> aims = new ArrayList<>();
         List<Today.Passage> passages = new ArrayList<>();
         List<Journal.Entry> entries = new ArrayList<>();
+        SharedPreferences prefs = context.getSharedPreferences("app", Context.MODE_PRIVATE);
         try {
-            if (Today.emptyDatabase(context.getDatabasePath(getDatabaseName()))) throw new IllegalStateException("Empty today.db");
+            if (Today.lostDatabase(context.getDatabasePath(getDatabaseName()), prefs.getBoolean(OPENED, false))) throw new IllegalStateException("Empty today.db");
             SQLiteDatabase db = getWritableDatabase();
             try (Cursor c = db.rawQuery("SELECT date, text, verdict, reflection, changed FROM aims", null)) {
                 while (c.moveToNext()) aims.add(new Today.Aim(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getLong(4)));
@@ -82,6 +87,7 @@ final class TodayStore extends SQLiteOpenHelper implements Today.Disk, Journal.D
                 c.getCount();   // verify the deletion records are readable before enabling either store
             }
             today = new Today(this, true, aims, passages, settings);
+            prefs.edit().putBoolean(OPENED, true).apply();
         } catch (RuntimeException unreadable) {
             today = new Today(this, false, new ArrayList<>(), new ArrayList<>());
             entries.clear();

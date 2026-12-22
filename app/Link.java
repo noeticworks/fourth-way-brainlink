@@ -1,6 +1,7 @@
 package gr.fourthway.brainlink2;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 /**
  * The link to the headset: one state, and every decision about it. There is no Android here. The
@@ -52,6 +53,8 @@ final class Link implements RecordingThread.Timed {
     }
 
     static final long SCAN_MS = 6_500L;
+    /** So long a search for a new headset takes only one that says its name; watches and boards announce the same service. */
+    static final long NAME_FIRST_MS = 3_000L;
     static final long CONNECT_TIMEOUT_MS = 14_000L;
     static final int BURST = 4;
     static final long BURST_GAP_MS = 350L;
@@ -85,6 +88,11 @@ final class Link implements RecordingThread.Timed {
 
     State state() { return state; }
     String why() { return why; }
+
+    /** Whether a search for a new headset takes the device it heard, by the name it announced (or null) and the search's age. */
+    static boolean takes(String name, long searchedMs) {
+        return searchedMs >= NAME_FIRST_MS || (name != null && name.toLowerCase(Locale.ROOT).startsWith("brainlink"));
+    }
 
     /** The wait before try number n to reconnect: quick at first, slow when the headset stays away. */
     static long reconnectWaitMs(int failures) {

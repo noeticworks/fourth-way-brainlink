@@ -43,7 +43,7 @@ final class Cli {
             Recording[] recBox = new Recording[1];
             for (int i = first; i < args.length; i++) {
                 File[] found = new File(args[i]).listFiles();
-                if (found == null) continue;
+                if (found == null) fail("no such folder: " + args[i]);
                 Arrays.sort(found);
                 for (File f : found) {
                     String name = f.getName();
