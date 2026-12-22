@@ -175,12 +175,13 @@ final class Summary {
         return a.totalWindows > 0 ? Math.round(100f * a.cleanWindows / a.totalWindows) : 0;
     }
 
-    /** Insights counts clean one-second rows, including a clean final partial row. */
+    /** The clean time in whole seconds, as PracticeLog 982 rounds it; a recording with any clean row has at least one. */
     static int waveformCleanSeconds(List<Recording.Row> rows) {
         Windows.markClean(rows);
+        long ms = 0L;
         int count = 0;
-        for (Recording.Row row : rows) if (row.clean) count++;
-        return count;
+        for (Recording.Row row : rows) if (row.clean) { count++; ms += Math.max(0L, row.durationMs); }
+        return ms == 0L ? count : (int) Math.max(1L, Math.round(ms / 1000.0));
     }
 
     /** The clean share of the recording as the first app's History works it out, in whole percent. */

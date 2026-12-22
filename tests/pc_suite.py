@@ -529,6 +529,18 @@ def pull_suite(tmp):
           "folders that are named are used, and --no-page makes none")
     check(pull.asked(["--usb", "--to", "t"])[1:] == (Path("t"), None) and pull.asked(["--usb", "--to", "t", "--data", "d"])[1:] == (Path("t"), Path("d")),
           "a pull into another folder leaves the page of data as it is, unless --data names one")
+    shown, kept = [], (pull.asked, pull.pull, page.build)
+    try:
+        pull.pull, page.build = lambda source, to: {"refused": 0}, lambda folders, data: shown.append([Path(f).name for f in folders])
+        for words in (["--usb", "--test", "--data", "d"], ["--usb"]):
+            pull.asked = lambda words=words: kept[0](words)
+            try:
+                pull.main()
+            except SystemExit:
+                pass
+    finally:
+        pull.asked, pull.pull, page.build = kept
+    check(shown == [["v2-test"], ["old-app", "v2"]], "the test build's page holds its own recordings only, the main page the old app's too: %s" % shown)
     r = subprocess.run([sys.executable, str(ROOT / "pc" / "pull.py"), str(usb), "--test", "--no-page", "--to", str(tmp / "never")], capture_output=True)
     check(r.returncode == 2 and b"--usb" in r.stderr and not (tmp / "never").exists(),
           "--test without --usb is refused: a folder of this PC has no test build, and its files would land among his own")
@@ -917,6 +929,10 @@ def page_suite(tmp):
                              "summaries", str(tmp / "plain-out"), str(tmp / "no-such-folder")], capture_output=True, text=True, encoding="utf-8")
     check(absent.returncode == 2 and "no such folder" in absent.stderr and len(files(tmp / "plain-out")) == 1,
           "a folder that cannot be listed stops the summaries, as it stops research, and what is there stays")
+    nested = subprocess.run(["java", "-Dfile.encoding=UTF-8", "-cp", str(page.engine()), page.PACKAGE + ".Cli",
+                             "summaries", str(tmp / "misspelt" / "out"), str(tmp / "misspelt")], capture_output=True, text=True, encoding="utf-8")
+    check(nested.returncode == 2 and "no such folder" in nested.stderr and not (tmp / "misspelt").exists(),
+          "an output folder inside a missing input does not make that input")
 
     # Full 20-recording checks when local developer recordings are present.
     variants = ROOT / "recordings" / "variants"

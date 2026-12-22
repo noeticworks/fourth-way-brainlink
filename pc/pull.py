@@ -354,7 +354,7 @@ def main():
     if data is not None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import page
-        print("page: " + str(page.build([ROOT / "recordings" / "old-app", to], data)))
+        print("page: " + str(page.build([to] if getattr(source, "folder", "") == PHONE_FOLDER % ".test" else [ROOT / "recordings" / "old-app", to], data)))
     sys.exit(1 if counts["refused"] else 0)
 
 

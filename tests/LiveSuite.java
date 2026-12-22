@@ -548,6 +548,32 @@ final class LiveSuite {
         r.advance(316_000L);
         Suites.check(r.opens.size() == 3 && r.opens.get(2) == 316_000L, "after samples have arrived again, the next stall is treated the same way");
 
+        // A device that was searched for, connects and never sends a sample is no headset: after its one new connection it is let go.
+        r = new Rig(null, 0L);
+        r.known = false;
+        r.link.connect(0L);
+        r.advance(3000L);
+        r.link.found(r.now);
+        r.advance(3000L);
+        r.packet(new byte[]{1, 2, 3});   // bytes that are no sample do not make it one
+        r.advance(34_999L);
+        Suites.check(r.link.state() == Link.State.STREAMING && r.opens.equals(Arrays.asList(3000L, 19_000L)), "a silent new device gets the start command again and one new connection: " + r.opens);
+        r.advance(35_000L);
+        Suites.check(r.link.state() == Link.State.OFF && r.link.why().equals("not_found") && r.link.due() == RecordingThread.NEVER, "and 16 s later the screen says that no headset was found, instead of Connected");
+        r.link.connect(40_000L);
+        r.advance(40_000L);
+        Suites.check(r.link.state() == Link.State.SCANNING && r.scans == 2, "his next Connect searches again");
+        r = new Rig(null, 0L);
+        r.known = false;
+        r.link.connect(0L);
+        r.advance(3000L);
+        r.link.found(r.now);
+        r.advance(20_000L);
+        r.known = true;   // its first sample came on the second connection: the radio remembers it
+        r.link.sample(20_000L);
+        r.advance(300_000L);
+        Suites.check(r.link.state() == Link.State.STREAMING && r.opens.equals(Arrays.asList(3000L, 19_000L, 36_000L)), "a headset that has sent one sample is never let go for its silence: " + r.opens);
+
         // A stall before the recording does not use up the recording's recovery; nor does one before he connects again.
         r = new Rig(null, 0L);
         r.connect();

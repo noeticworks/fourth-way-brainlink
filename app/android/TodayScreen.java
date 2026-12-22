@@ -73,6 +73,7 @@ final class TodayScreen {
         ui.add(notes, ui.equalRow(ui.button(Texts.PASSAGE_ADD.toString(), Ui.OUTLINE, v -> addDialog()),
             ui.button(Texts.PASSAGE_ALL + " (" + today.passages().size() + ")", Ui.NEUTRAL, v -> manageDialog()),
             ui.button(Texts.EXPORT.toString(), Ui.NEUTRAL, v -> export())), 12);
+        ui.add(notes, ui.text(Texts.EXPORT_HINT.toString(), 12f, Ui.MUTED), 6);
         ui.add(page, notes, 12);
 
         Today.Reminders r = today.reminders();

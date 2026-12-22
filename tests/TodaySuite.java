@@ -86,10 +86,10 @@ final class TodaySuite {
             Suites.check(!Today.emptyDatabase(db) && !Today.emptyDatabase(dir),"first install and directories are not zero-byte databases");
             Files.createFile(db.toPath());
             Suites.check(Today.emptyDatabase(db) && db.isFile() && db.length() == 0,"existing empty database is left for recovery");
-            Suites.check(Today.lostDatabase(db,true),"empty after it once opened: the data are gone, so it is kept and the app warns");
-            Suites.check(!Today.lostDatabase(db,false),"empty and never opened: a first creation cut short, so the tables are made now");
+            Suites.check(Today.lostDatabase(db,false),"empty with no first creation under way, also one left by 2.0.0: the data are gone, so it is kept and the app warns");
+            Suites.check(!Today.lostDatabase(db,true),"empty while the first creation was under way: it was cut short, so the tables are made now");
             Files.write(db.toPath(),new byte[]{1});
-            Suites.check(!Today.lostDatabase(db,true),"a file with content is SQLite's to judge");
+            Suites.check(!Today.lostDatabase(db,true) && !Today.lostDatabase(db,false),"a file with content is SQLite's to judge");
             Suites.check(!Today.emptyDatabase(db),"nonempty files go through SQLite's usual open and rollback handling");
         } finally { Files.deleteIfExists(db.toPath()); Files.delete(dir.toPath()); }
     }

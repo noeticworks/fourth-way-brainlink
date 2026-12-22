@@ -628,6 +628,13 @@ final class InsightsSuite {
         // Count individual clean rows, including a short final row, independently of display percentage.
         Recording.Row tail = new Recording.Row(); tail.durationMs = 200; tail.rawCount = 103; tail.contactOk = true;
         Suites.check(Summary.waveformCleanSeconds(Arrays.asList(tail, new Recording.Row())) == 1, "one dense partial second is one clean row");
+        List<Recording.Row> minute = new ArrayList<>();
+        for (int i = 0; i < 60; i++) { Recording.Row row = new Recording.Row(); row.durationMs = 1000; row.rawCount = 512; row.contactOk = true; minute.add(row); }
+        minute.add(tail);
+        Suites.check(Summary.waveformCleanSeconds(minute) == 60, "60.2 clean seconds are 60, as the first app rounds them (PracticeLog 982), not 61");
+        tail.durationMs = 700; tail.rawCount = 358;
+        Suites.check(Summary.waveformCleanSeconds(minute) == 61, "60.7 clean seconds are 61");
+        Suites.check(Summary.waveformCleanSeconds(Collections.singletonList(new Recording.Row())) == 0, "no clean row, no clean second");
         Suites.check(Today.INSIGHTS == 5 && "Αναλύσεις".equals(Texts.INSIGHTS.el) && "Insights".equals(Texts.INSIGHTS.en), "sixth tab in both languages");
     }
 

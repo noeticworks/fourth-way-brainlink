@@ -61,6 +61,7 @@ final class JournalSuite {
         new Memory().open(closed);
         Suites.check(closed.export() == null, "an unreadable store still refuses the export");
         Suites.check(Texts.EXPORT_SUBJECT.el.contains("ημερολογίου") && Texts.EXPORT_SUBJECT.en.contains("Journal"), "the share title names the Journal in both languages");
+        Suites.check(Texts.EXPORT_HINT.el.contains("Ημερολογίου") && Texts.EXPORT_HINT.en.contains("Journal"), "and so does the line under the Export button, before he shares anything");
     }
 
     static void run() {

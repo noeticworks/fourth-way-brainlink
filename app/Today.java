@@ -36,8 +36,8 @@ final class Today {
 
     static boolean emptyDatabase(File file) { return file.isFile() && file.length() == 0L; }
 
-    /** Empty after it had once opened: what it held is gone. Empty and never opened is a first creation cut short, which held nothing. */
-    static boolean lostDatabase(File file, boolean openedBefore) { return openedBefore && emptyDatabase(file); }
+    /** Empty with no first creation under way: what it held is gone. Empty while one was under way is a creation cut short, which held nothing. */
+    static boolean lostDatabase(File file, boolean creating) { return !creating && emptyDatabase(file); }
 
     static final class Aim {
         final String date, text, verdict, reflection;

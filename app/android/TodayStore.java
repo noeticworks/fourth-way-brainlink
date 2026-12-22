@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +20,7 @@ import java.util.function.ToLongFunction;
  * so the file stays as it is: a file that cannot be read makes Today refuse every save and the export.
  */
 final class TodayStore extends SQLiteOpenHelper implements Today.Disk, Journal.Disk {
-    private static final String OPENED = "todayOpened";   // set once the file was read whole
+    private static final String CREATING = "todayCreating";   // on the disk before a first file is made, gone once it was read whole
     private static TodayStore instance;
     private Today today;
     private Journal journal;
@@ -68,7 +69,9 @@ final class TodayStore extends SQLiteOpenHelper implements Today.Disk, Journal.D
         List<Journal.Entry> entries = new ArrayList<>();
         SharedPreferences prefs = context.getSharedPreferences("app", Context.MODE_PRIVATE);
         try {
-            if (Today.lostDatabase(context.getDatabasePath(getDatabaseName()), prefs.getBoolean(OPENED, false))) throw new IllegalStateException("Empty today.db");
+            File file = context.getDatabasePath(getDatabaseName());
+            if (!file.exists()) prefs.edit().putBoolean(CREATING, true).commit();
+            if (Today.lostDatabase(file, prefs.getBoolean(CREATING, false))) throw new IllegalStateException("Empty today.db");
             SQLiteDatabase db = getWritableDatabase();
             try (Cursor c = db.rawQuery("SELECT date, text, verdict, reflection, changed FROM aims", null)) {
                 while (c.moveToNext()) aims.add(new Today.Aim(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getLong(4)));
@@ -87,7 +90,7 @@ final class TodayStore extends SQLiteOpenHelper implements Today.Disk, Journal.D
                 c.getCount();   // verify the deletion records are readable before enabling either store
             }
             today = new Today(this, true, aims, passages, settings);
-            prefs.edit().putBoolean(OPENED, true).apply();
+            if (prefs.contains(CREATING)) prefs.edit().remove(CREATING).commit();
         } catch (RuntimeException unreadable) {
             today = new Today(this, false, new ArrayList<>(), new ArrayList<>());
             entries.clear();

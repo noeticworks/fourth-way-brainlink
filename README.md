@@ -37,7 +37,7 @@ Consumer single-channel EEG headsets (such as BrainLink Lite / Pro) are inexpens
 | `core/` | ~4,380 | ThinkGear BLE framing, per-second stats, 512 Hz Welch FFT, artifact rejection, window states, summaries, Research tables, CLI | Pure Java 8 (none) |
 | `app/` | ~11,800 | Android UI (8 tabs: Today, Live, Day, Practice/Research, History, Insights, Journal, Settings), BLE manager, Keystore-encrypted optional AI/offline reports, APK builder | Android SDK 35 (no Gradle) |
 | `pc/` | ~1,300 | USB session backup (`pull.py`), offline HTML session viewer (`page.py`), LOSO Research evaluation (`research.py`) | Python 3 + `numpy` |
-| `tests/` | ~8,750 | All 15 automated Java + Python suites + Android BLE fault & History cache tests | JDK, Python 3, `numpy` |
+| `tests/` | ~8,800 | All 15 automated Java + Python suites + Android BLE fault & History cache tests | JDK, Python 3, `numpy` |
 | `reference/` | — | Deterministic synthetic Research session generator and frozen v2.1 expectations (`expected-research/`, `RESEARCH.sha256`) | Python 3 + `numpy` |
 
 ---

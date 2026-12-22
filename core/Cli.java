@@ -33,6 +33,8 @@ final class Cli {
             boolean list = args[1].equals("--list");
             int first = list ? 3 : 2;
             if (args.length <= first) fail("usage: summary <recording.jsonl> | summaries [--list] <out-folder> <folder> ... | research <folder> ... | close <recording.jsonl>");
+            for (int i = first; i < args.length; i++)   // before the output is made: that could make a misspelt one
+                if (!new File(args[i]).isDirectory()) fail("no such folder: " + args[i]);
             File out = new File(args[first - 1]);
             if (!out.isDirectory() && !out.mkdirs()) fail("cannot make the folder " + out);
             int written = 0, unchanged = 0, order = 0;
